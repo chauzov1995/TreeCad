@@ -29,7 +29,7 @@ namespace Obnov_dll_N
 
 
                 WebClient client = new WebClient();
-                var url = "http://ecad.giulianovars.ru/TreeCadN/TreeCadN.dll";
+                var url = "https://ecad.giulianovars.ru/TreeCadN/TreeCadN.dll";
 
 
                 string tmppath = Path.GetTempPath() + @"\TreeCadN.dll";

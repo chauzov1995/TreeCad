@@ -27,7 +27,7 @@ namespace TreeCadN
        
 
                 WebClient client = new WebClient();
-                string url = "http://ecad.giulianovars.ru/autoprice/sh_get_spis_tabl.php";
+                string url = "https://ecad.giulianovars.ru/autoprice/sh_get_spis_tabl.php";
                 var response = client.DownloadData(url);
                 string html = Encoding.UTF8.GetString(response).Trim();
                 string[] splithtmnl = html.Split(';');
@@ -51,7 +51,7 @@ namespace TreeCadN
 
 
             WebClient client = new WebClient();
-            string url = "http://ecad.giulianovars.ru/autoprice/pdf_visual.php?command=1&table=" + table_;
+            string url = "https://ecad.giulianovars.ru/autoprice/pdf_visual.php?command=1&table=" + table_;
             var response = client.DownloadData(url);
             File.WriteAllBytes("header.pdf", response);
 
@@ -78,7 +78,7 @@ namespace TreeCadN
 
 
             WebClient client = new WebClient();
-            string url = "http://ecad.giulianovars.ru/autoprice/crea_shablon_csharp.php?table=" + table_name;
+            string url = "https://ecad.giulianovars.ru/autoprice/crea_shablon_csharp.php?table=" + table_name;
             var response = client.DownloadData(url);
             string html = Encoding.UTF8.GetString(response);
          

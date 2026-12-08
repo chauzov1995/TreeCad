@@ -32,10 +32,13 @@ namespace TreeCadN.kommunikacii
     /// </summary>
     public partial class kommunikacii_main : Window
     {
-        private static readonly HttpClient httpClient = new HttpClient
+        private static readonly HttpClient httpClient;
+
+        static kommunikacii_main()
         {
-            Timeout = TimeSpan.FromMinutes(5)
-        };
+            EcadTls.EnableTls12ForLegacyHost();
+            httpClient = new HttpClient { Timeout = TimeSpan.FromMinutes(5) };
+        }
 
         public string pathBD = "";
         public string selectedModel = "";
@@ -1595,7 +1598,7 @@ MessageBoxButton.YesNo) == MessageBoxResult.Yes)
                 
                 string url = "https://ecad.giulianovars.ru/php/3dsobject/3ds.php?command=" + comand + param;
                 log.Add(url);
-                byte[] response = client.DownloadData(url);
+                byte[] response = EcadTls.DownloadCatalogData(client, url);
                 otvet = Encoding.UTF8.GetString(response);
                 log.Add("успех");
             }

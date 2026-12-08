@@ -223,7 +223,7 @@ namespace вызов
                     //3. скачиваем файл 
 
                     WebClient client = new WebClient();
-                    var url = "http://ecad.giulianovars.ru/TreeCadN/TreeCadN.dll";
+                    var url = "https://ecad.giulianovars.ru/TreeCadN/TreeCadN.dll";
                     string tmppath = Path.GetTempPath() + @"\TreeCadN.dll";
                     client.DownloadFile(url, tmppath);//скачаем новую
 
@@ -242,7 +242,7 @@ namespace вызов
 
 
                         client = new WebClient();
-                        url = "http://ecad.giulianovars.ru/TreeCadN/hash_prov.php?type=2&hash=" + hash1;
+                        url = "https://ecad.giulianovars.ru/TreeCadN/hash_prov.php?type=2&hash=" + hash1;
                         client.DownloadString(url);
 
                         MessageBox.Show("Сумма сходится = " + hash1);

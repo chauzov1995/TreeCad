@@ -9,6 +9,7 @@
     <RootNamespace>Obnov_dll_N</RootNamespace>
     <AssemblyName>Obnov_dll_N</AssemblyName>
     <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <AppConfig>$(MSBuildProjectDirectory)\..\WpfApplication1\ecadpro.exe.config</AppConfig>
     <FileAlignment>512</FileAlignment>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">

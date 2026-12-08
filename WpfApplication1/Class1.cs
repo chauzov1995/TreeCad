@@ -34,9 +34,43 @@ namespace TreeCadN
     }
 
 
+    internal static class EcadTls
+    {
+        internal static void EnableTls12ForLegacyHost()
+        {
+            const SecurityProtocolType legacy = SecurityProtocolType.Ssl3
+                                              | SecurityProtocolType.Tls
+                                              | SecurityProtocolType.Tls11;
+            SecurityProtocolType enabled = ServicePointManager.SecurityProtocol;
+            // Ноль означает системный выбор TLS. Старому профилю eCadPro добавляем TLS 1.2.
+            if (enabled != 0 && (enabled & ~legacy) == 0)
+                ServicePointManager.SecurityProtocol = enabled | SecurityProtocolType.Tls12;
+        }
+
+        internal static byte[] DownloadCatalogData(WebClient client, string url)
+        {
+            try
+            {
+                return client.DownloadData(url);
+            }
+            catch (WebException ex) when (ServicePointManager.SecurityProtocol == 0
+                && (ex.GetBaseException() as ArgumentException)?.ParamName == "sslProtocolType")
+            {
+                // Старый CLR может отвергнуть SystemDefault до отправки запроса.
+                ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
+                return client.DownloadData(url);
+            }
+        }
+    }
+
     [ComVisible(true)]
     public class neqweqe
     {
+        static neqweqe()
+        {
+            EcadTls.EnableTls12ForLegacyHost();
+        }
+
         //  public string path1 = "";
         //   public string str1 = "", str2 = "";
 
@@ -1342,7 +1376,8 @@ namespace TreeCadN
                         evesync.YA ps = YA.Default;
 
 
-                        url = "http://ecad.giulianovars.ru/php/upd/dll_prov_ver.php?upd_time=" + client_ver + "&attivazione=" + authotiz_root + "&yadisk=" + ps.OAuth;
+                        string updateTime = UpdateTimestampParameter(client_ver);
+                        url = "https://ecad.giulianovars.ru/php/upd/dll_prov_ver.php?upd_time=" + updateTime + "&attivazione=" + authotiz_root + "&yadisk=" + ps.OAuth;
                         log.Add(url);
                         response = client.DownloadData(url);
                         last_upd = System.Text.Encoding.UTF8.GetString(response);
@@ -1361,8 +1396,8 @@ namespace TreeCadN
                             {
                                 log.Add("если обновление критическое или не нажата кнопка показывать снова");
                                 string ver = last_upd.Split('=')[1];
-                                response = client.DownloadData("http://ecad.giulianovars.ru/php/upd/dll_load.php?upd_time=" + client_ver);
-                                log.Add("http://ecad.giulianovars.ru/php/upd/dll_load.php?upd_time=" + client_ver);
+                                response = client.DownloadData("https://ecad.giulianovars.ru/php/upd/dll_load.php?upd_time=" + updateTime);
+                                log.Add("https://ecad.giulianovars.ru/php/upd/dll_load.php?upd_time=" + updateTime);
                                 string save_html = System.Text.Encoding.UTF8.GetString(response);
                                 File.WriteAllText(Path.GetTempPath() + "GN_upd.html", save_html, System.Text.Encoding.UTF8);
 
@@ -1436,6 +1471,15 @@ namespace TreeCadN
 
 
 
+        private static string UpdateTimestampParameter(string timestamp)
+        {
+            timestamp = (timestamp ?? string.Empty).Trim();
+            // Для установки без истории ECAD ожидает допустимую дату до первого выпуска.
+            if (timestamp.Length == 0 || timestamp == "0")
+                timestamp = "2000-01-01 00:00:00";
+            return Uri.EscapeDataString(timestamp);
+        }
+
         public void GNLICENSE()
         {
             try
@@ -1462,7 +1506,7 @@ namespace TreeCadN
                 }
                 //   authotiz_root = "091993E2AED611F8052E";
 
-                string url = "http://ecad.giulianovars.ru/php/license/load_page_for_dll.php?authotiz_root=" + authotiz_root + "&upd_time=" + client_ver;
+                string url = "https://ecad.giulianovars.ru/php/license/load_page_for_dll.php?authotiz_root=" + authotiz_root + "&upd_time=" + UpdateTimestampParameter(client_ver);
                 var response = client.DownloadData(url);
                 string str = System.Text.Encoding.UTF8.GetString(response);
                 string[] parse = str.Split('=');

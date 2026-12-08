@@ -127,7 +127,7 @@ namespace TreeCadN.uploadPROGR
 
 
             WebClient client = new WebClient();
-            var url = "http://ecad.giulianovars.ru/php/upload_progr/load_spis.php?command=2";
+            var url = "https://ecad.giulianovars.ru/php/upload_progr/load_spis.php?command=2";
             client.Headers["Content-Type"] = "application/x-www-form-urlencoded";
             client.Encoding = Encoding.UTF8;
             var response = client.UploadString(url, "POST", "text=" + rb1.Text + "&files=" + massivfiles + "&authotiz_root=" + authotiz_root+ "&zakaz="+ nomzakaza);

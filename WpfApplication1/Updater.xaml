@@ -4,7 +4,7 @@
         Title="Обновления" Height="600" Width="1000" ResizeMode="NoResize" WindowStartupLocation="CenterScreen" Icon="Foto/favicons.png" >
     <Grid>
 
-        <WebBrowser x:Name="WB1" Height="470" Margin="2,57,1,0" VerticalAlignment="Top" Source="http://ecad.giulianovars.ru/php/upd/dll_load.php" Width="991" />
+        <WebBrowser x:Name="WB1" Height="470" Margin="2,57,1,0" VerticalAlignment="Top" Width="991" />
 
 
         <Button Background="#FFE42C3E" Foreground="White" FontSize="14" Content="Закрыть" HorizontalAlignment="Right" Margin="0,0,10,10" VerticalAlignment="Bottom" Width="130"  Height="30

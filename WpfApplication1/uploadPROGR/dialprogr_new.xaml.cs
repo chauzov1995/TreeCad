@@ -61,9 +61,9 @@ namespace TreeCadN.uploadPROGR
 
         void loadspis()
         {
-            log.Add("http://ecad.giulianovars.ru/php/upload_progr/load_spis.php?command=1&authotiz_root=" + authotiz_root + "&admin=" + admin);
+            log.Add("https://ecad.giulianovars.ru/php/upload_progr/load_spis.php?command=1&authotiz_root=" + authotiz_root + "&admin=" + admin);
             WebClient client = new WebClient();
-           var url = "http://ecad.giulianovars.ru/php/upload_progr/load_spis.php?command=1&authotiz_root="+ authotiz_root+"&admin="+admin;
+           var url = "https://ecad.giulianovars.ru/php/upload_progr/load_spis.php?command=1&authotiz_root="+ authotiz_root+"&admin="+admin;
             var response = client.DownloadString(url);
             List<zayavki> json = JsonConvert.DeserializeObject<List<zayavki>>(response);
             log.Add("получили данные");
@@ -366,7 +366,7 @@ namespace TreeCadN.uploadPROGR
             //статус выполнено
 
             WebClient client = new WebClient();
-            var url = "http://ecad.giulianovars.ru/php/upload_progr/load_spis.php?command=3&id=" + (lb1.SelectedItem as zayavki).id;
+            var url = "https://ecad.giulianovars.ru/php/upload_progr/load_spis.php?command=3&id=" + (lb1.SelectedItem as zayavki).id;
             var response = client.DownloadString(url);
             MessageBox.Show("Статус обновлён");
             loadspis();
@@ -376,7 +376,7 @@ namespace TreeCadN.uploadPROGR
         {
             //статус отмен
             WebClient client = new WebClient();
-            var url = "http://ecad.giulianovars.ru/php/upload_progr/load_spis.php?command=4&id=" + (lb1.SelectedItem as zayavki).id;
+            var url = "https://ecad.giulianovars.ru/php/upload_progr/load_spis.php?command=4&id=" + (lb1.SelectedItem as zayavki).id;
             var response = client.DownloadString(url);
             MessageBox.Show("Статус обновлён");
             loadspis();
